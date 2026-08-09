@@ -1,5 +1,5 @@
 import express from 'express';
-import db from './config/database.js';
+import { connectPromise } from './config/database.js';
 import usersRouter from './routes/users.js';
 import teamsRouter from './routes/teams.js';
 import activitiesRouter from './routes/activities.js';
@@ -24,9 +24,11 @@ app.use('/api/workouts', workoutsRouter);
 
 const codespace = process.env.CODESPACE_NAME;
 const hostUrl = codespace
-  ? `https://${codespace}-${port}.githubpreview.dev`
+  ? `https://${codespace}-${port}.app.github.dev`
   : `http://localhost:${port}`;
 
-app.listen(port, () => {
-  console.log(`OctoFit Tracker backend listening on ${hostUrl}`);
+connectPromise.then(() => {
+  app.listen(port, () => {
+    console.log(`OctoFit Tracker backend listening on ${hostUrl}`);
+  });
 });
