@@ -24,7 +24,7 @@ app.use('/api/workouts', workoutsRouter);
 
 const codespace = process.env.CODESPACE_NAME;
 const hostUrl = codespace
-  ? `https://${codespace}-${port}.app.github.dev`
+  ? `https://${codespace}-8000.app.github.dev`
   : `http://localhost:${port}`;
 
 connectPromise.then(() => {
