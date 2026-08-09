@@ -6,7 +6,8 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "dev": "ts-node-dev --transpile-only --respawn src/index.ts"
+    "dev": "ts-node-dev --transpile-only --respawn src/index.ts",
+    "seed": "ts-node src/scripts/seed.ts"
   },
   "dependencies": {
     "express": "^4.19.0",
@@ -16,6 +17,7 @@
     "@types/express": "^4.17.21",
     "@types/node": "^20.11.0",
     "ts-node-dev": "^2.0.0",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "ts-node": "^10.9.1"
   }
 }
